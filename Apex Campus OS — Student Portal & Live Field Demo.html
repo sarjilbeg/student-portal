@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Campus OS — Sem-VI Student Portal & Live Field Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom Glassmorphism, Cyber-Academic Accents & Print Styles */
+    :root {
+      --bg-base: #060913;
+      --accent-cyan: #22d3ee;
+      --accent-violet: #a855f7;
+      --accent-emerald: #34d399;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #e2e8f0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 45%);
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-strong {
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .spotlight-ring {
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.85), 0 0 36px rgba(168, 85, 247, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .grid-bg {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+
+    /* Custom range sliders */
+    input[type="range"] {
+      accent-color: #22d3ee;
+    }
+
+    /* Hide scrollbars on horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print only ID card when printing */
+    @media print {
+      body * { visibility: hidden; }
+      #idCardPrintable, #idCardPrintable * { visibility: visible; }
+      #idCardPrintable {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1.1);
+        border: 2px solid #0f172a !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-12 selection:bg-cyan-400/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none" aria-live="polite"></div>
+
+  <!-- Top Telemetry & Command Bar -->
+  <header class="sticky top-0 z-40 glass-strong border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 4.5-9 4.5-9-4.5L12 3zm0 9l9 4.5-9 4.5-9-4.5L12 12z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base text-white">Apex Campus OS</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">SEM-VI</span>
+          </div>
+          <p class="text-[11px] text-slate-400" data-i18n="subtitle">Live Field Demo & Student Command Center</p>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Pills -->
+      <div class="hidden lg:flex items-center gap-2 text-xs font-mono">
+        <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="netStatus" class="text-emerald-300">ONLINE</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-cyan-300">
+          FPS: <span id="fpsCounter">--</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-purple-300">
+          <span id="deviceInfo">MOBILE</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300">
+          <span id="sessionTimer">00:00</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="langToggleBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition cursor-pointer" title="Toggle English / Hindi">
+          EN / हिं
+        </button>
+        <button id="spotlightBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-md shadow-purple-500/20 transition cursor-pointer flex items-center gap-1.5">
+          <span>Demo Mode</span>
+          <span class="hidden sm:inline text-[10px] opacity-90">(Spotlight)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- Hero Section -->
+    <section class="glass rounded-3xl p-5 sm:p-8 grid-bg relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">
+            <span>Zero-Backend GitHub Pages Architecture</span>
+            <span class="text-slate-500">•</span>
+            <span data-i18n="heroBadge">ऑफ़लाइन-रेडी कॉलेज डेमो</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Next-Gen <span class="bg-gradient-to-r from-cyan-300 via-sky-400 to-purple-400 bg-clip-text text-transparent">Student Portal</span> & Field Project Lab
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="heroDesc">
+            Built for live phone-to-phone demos, viva presentations, and Field Project-II (CS-332). Includes dynamic QR ID passes, Sem-VI CGPA & attendance analytics, sorting/search lab, physics canvas, and persistent Kanban boards.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="scrollToSection('sec-id')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition cursor-pointer">
+              Generate QR Pass
+            </button>
+            <button onclick="exportAllData()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition cursor-pointer">
+              Export JSON Backup
+            </button>
+            <label class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition cursor-pointer">
+              Import JSON
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden" onchange="importAllData(event)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 lg:w-80 shrink-0">
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Estimated SGPA</div>
+            <div id="kpiSgpa" class="text-2xl font-extrabold text-cyan-300 font-mono mt-0.5">8.85</div>
+            <div class="text-[11px] text-emerald-400 mt-0.5">Sem-VI Target</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Avg Attendance</div>
+            <div id="kpiAtt" class="text-2xl font-extrabold text-emerald-300 font-mono mt-0.5">84%</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">75% Threshold</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Course Load</div>
+            <div class="text-2xl font-extrabold text-purple-300 font-mono mt-0.5">11</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">CS-322 → CS-332</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Tasks Done</div>
+            <div id="kpiTasks" class="text-2xl font-extrabold text-amber-300 font-mono mt-0.5">0/0</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">LocalStorage</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Telemetry Strip -->
+      <div class="mt-5 pt-4 border-t border-slate-800/80 flex lg:hidden items-center justify-between text-xs font-mono text-slate-300 overflow-x-auto no-scrollbar gap-3">
+        <span>NET: <strong id="netStatusMob" class="text-emerald-300">ONLINE</strong></span>
+        <span>FPS: <strong id="fpsCounterMob" class="text-cyan-300">--</strong></span>
+        <span>VIEW: <strong id="deviceInfoMob" class="text-purple-300">--</strong></span>
+        <span>TIME: <strong id="sessionTimerMob" class="text-amber-300">00:00</strong></span>
+      </div>
+    </section>
+
+    <!-- Desktop Section Navigation Pills -->
+    <nav class="hidden md:flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="scrollToSection('sec-id')" class="px-3.5 py-2 rounded-xl text-xs font-semibold glass hover:border-cyan-400/50 text-slate-200 cursor-pointer">ID & QR Pass</button>
+      <button onclick="scrollToSection('sec-acad')" class="px-3.5 py-2 rounded-xl text-xs font-semibold glass hover:border-cyan-400/50 text-slate-200 cursor-pointer">Sem-VI Academics</button>
+      <button onclick="scrollToSection('sec-algo')" class="px-3.5 py-2 rounded-xl text-xs font-semibold glass hover:border-cyan-400/50 text-slate-200 cursor-pointer">Algo Lab</button>
+      <button onclick="scrollToSection('sec-physics')" class="px-3.5 py-2 rounded-xl text-xs font-semibold glass hover:border-cyan-400/50 text-slate-200 cursor-pointer">Physics Canvas</button>
+      <button onclick="scrollToSection('sec-board')" class="px-3.5 py-2 rounded-xl text-xs font-semibold glass hover:border-cyan-400/50 text-slate-200 cursor-pointer">Field Project Board</button>
+    </nav>
+
+    <!-- 1. STUDENT ID & QR PASS GENERATOR -->
+    <section id="sec-id" data-spotlight class="glass rounded-3xl p-5 sm:p-6 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            Student ID & Live QR Pass Generator
+          </h2>
+          <p class="text-xs text-slate-400" data-i18n="idSub">छात्र पहचान पत्र — नाम, PRN और फ़ोटो डालते ही QR मैट्रिक्स अपडेट होता है</p>
+        </div>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 transition cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Full Name</label>
+            <input id="stuName" type="text" value="Sarjil Beg" oninput="updateIdCard()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">PRN / Roll Number</label>
+            <input id="stuPrn" type="text" value="NMU-CS6-2026-042" oninput="updateIdCard()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 outline-none text-sm font-mono text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">University / Dept</label>
+            <input id="stuDept" type="text" value="B.Sc. CS — Sem-VI" oninput="updateIdCard()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Avatar / Photo Upload</label>
+            <input id="stuPhotoInput" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-300 file:mr-2 file:px-2.5 file:py-1 file:rounded-lg file:border-0 file:bg-cyan-500/20 file:text-cyan-300" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">Field Project Title (CS-332)</label>
+            <input id="stuProject" type="text" value="Apex Campus OS — Offline Smart Portal" oninput="updateIdCard()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
+          </div>
+        </div>
+
+        <!-- Printable ID Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div id="idCardPrintable" class="w-full max-w-sm rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-cyan-400/35 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-700/70 pb-3 mb-4">
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-300">Verified Campus Pass</div>
+                <div class="text-sm font-bold text-white">APEX CAMPUS OS</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">ACTIVE</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <img id="idAvatar" src="https://placehold.co/120x120/0f172a/22d3ee?text=SB" onerror="this.src='https://placehold.co/120x120/0f172a/22d3ee?text=ID'" alt="Student Avatar" class="w-20 h-20 rounded-2xl object-cover border-2 border-cyan-400/50 shrink-0" />
+              <div class="min-w-0">
+                <div id="cardName" class="text-lg font-extrabold text-white truncate">Sarjil Beg</div>
+                <div id="cardPrn" class="text-xs font-mono text-cyan-300 truncate">NMU-CS6-2026-042</div>
+                <div id="cardDept" class="text-xs text-slate-300 mt-0.5 truncate">B.Sc. CS — Sem-VI</div>
+                <div id="cardProject" class="text-[11px] text-purple-300 mt-1 line-clamp-2">Apex Campus OS — Offline Smart Portal</div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-700/70 flex items-center justify-between gap-3">
+              <div class="text-[11px] text-slate-400 font-mono leading-snug">
+                <div>LIVE URL:</div>
+                <div class="text-slate-200 break-all">sarjilbeg.github.io/student-portal/</div>
+              </div>
+              <svg id="qrSvg" viewBox="0 0 21 21" class="w-20 h-20 rounded-lg bg-white p-1 shrink-0" aria-label="Dynamic QR Matrix"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEM-VI ACADEMIC COMMAND CENTER -->
+    <section id="sec-acad" data-spotlight class="glass rounded-3xl p-5 sm:p-6 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+            Sem-VI Academic Command Center
+          </h2>
+          <p class="text-xs text-slate-400" data-i18n="acadSub">CS-322 से CS-332 तक सभी विषय — अटेंडेंस और ग्रेड स्लाइडर से SGPA लाइव बदलता है</p>
+        </div>
+        <button onclick="resetSubjects()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 cursor-pointer">
+          Reset Defaults
+        </button>
+      </div>
+
+      <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- 3. INTERACTIVE ALGORITHM & DATA STRUCTURE LAB -->
+    <section id="sec-algo" data-spotlight class="glass rounded-3xl p-5 sm:p-6 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            Algorithm & Data Structure Playground
+          </h2>
+          <p class="text-xs text-slate-400">Live Bubble Sort, Insertion Sort & Binary Search step visualizer</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300">Ops: <strong id="algoOps">0</strong></span>
+          <span id="algoStatus" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">Ready</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <button onclick="generateArray()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white cursor-pointer">Shuffle Array</button>
+        <button onclick="runSort('bubble')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 cursor-pointer">Bubble Sort</button>
+        <button onclick="runSort('insertion')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 cursor-pointer">Insertion Sort</button>
+        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5">
+          <input id="binaryTarget" type="number" min="5" max="99" value="42" class="w-14 bg-transparent text-xs font-mono text-white outline-none" placeholder="Target" />
+          <button onclick="runBinarySearch()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 cursor-pointer">Binary Search</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400 ml-auto">
+          <span>Speed</span>
+          <input id="algoSpeed" type="range" min="15" max="180" value="55" class="w-24" />
+        </div>
+      </div>
+
+      <div id="barsContainer" class="h-48 sm:h-56 rounded-2xl bg-slate-950/80 border border-slate-800 p-3 flex items-end gap-1"></div>
+    </section>
+
+    <!-- 4. LIVE CANVAS PHYSICS & PARTICLE LAB -->
+    <section id="sec-physics" data-spotlight class="glass rounded-3xl p-5 sm:p-6 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            Live Canvas Physics & Particle Lab
+          </h2>
+          <p class="text-xs text-slate-400" data-i18n="physSub">उंगली या माउस से खींचें — ग्रेविटी पार्टिकल्स और ड्रॉ मोड</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="drawModeBtn" onclick="toggleDrawMode()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 cursor-pointer">
+            Mode: Gravity
+          </button>
+          <button onclick="spawnBurst()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 cursor-pointer">
+            Burst Particles
+          </button>
+          <button onclick="clearPhysics()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 cursor-pointer">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 h-64 sm:h-80">
+        <canvas id="physicsCanvas" class="w-full h-full block touch-none"></canvas>
+      </div>
+    </section>
+
+    <!-- 5. SMART NOTES & MINI FIELD-PROJECT KANBAN BOARD -->
+    <section id="sec-board" data-spotlight class="glass rounded-3xl p-5 sm:p-6 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            Field Project-II Backlog & Notes Board
+          </h2>
+          <p class="text-xs text-slate-400">Persistent Kanban board (Todo / In-Progress / Done) with search & filter</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="taskSearch" type="text" oninput="renderBoard()" placeholder="Search tasks..." class="px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-white outline-none focus:border-cyan-400" />
+          <select id="taskTagFilter" onchange="renderBoard()" class="px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-slate-200 outline-none">
+            <option value="ALL">All Tags</option>
+            <option value="MongoDB">MongoDB</option>
+            <option value="Angular">Angular</option>
+            <option value="Java">Java</option>
+            <option value="Power-BI">Power-BI</option>
+            <option value="Demo">Demo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Add Task Bar -->
+      <form onsubmit="addTask(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+        <input id="newTaskTitle" type="text" required placeholder="Add milestone or viva note..." class="sm:col-span-6 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-cyan-400" />
+        <select id="newTaskTag" class="sm:col-span-3 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-200 outline-none">
+          <option value="Demo">Demo</option>
+          <option value="MongoDB">MongoDB</option>
+          <option value="Angular">Angular</option>
+          <option value="Java">Java</option>
+          <option value="Power-BI">Power-BI</option>
+        </select>
+        <button type="submit" class="sm:col-span-3 px-4 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">
+          + Add Task
+        </button>
+      </form>
+
+      <!-- Kanban Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Todo</span>
+            <span id="countTodo" class="text-xs font-mono text-slate-400">0</span>
+          </div>
+          <div id="colTodo" class="space-y-2.5 min-h-[120px]"></div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">In-Progress</span>
+            <span id="countDoing" class="text-xs font-mono text-slate-400">0</span>
+          </div>
+          <div id="colDoing" class="space-y-2.5 min-h-[120px]"></div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Done</span>
+            <span id="countDone" class="text-xs font-mono text-slate-400">0</span>
+          </div>
+          <div id="colDone" class="space-y-2.5 min-h-[120px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 pt-2">
+      Apex Campus OS • Built for <span class="text-slate-300">sarjilbeg.github.io/student-portal/</span> • Zero Backend • LocalStorage Enabled
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-strong border-t border-slate-800 px-2 py-1.5 flex items-center justify-around text-[11px]">
+    <button onclick="scrollToSection('sec-id')" class="flex flex-col items-center py-1 px-2 text-cyan-300 cursor-pointer">ID</button>
+    <button onclick="scrollToSection('sec-acad')" class="flex flex-col items-center py-1 px-2 text-purple-300 cursor-pointer">Sem-VI</button>
+    <button onclick="scrollToSection('sec-algo')" class="flex flex-col items-center py-1 px-2 text-emerald-300 cursor-pointer">Algo</button>
+    <button onclick="scrollToSection('sec-physics')" class="flex flex-col items-center py-1 px-2 text-amber-300 cursor-pointer">Lab</button>
+    <button onclick="scrollToSection('sec-board')" class="flex flex-col items-center py-1 px-2 text-sky-300 cursor-pointer">Board</button>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       APEX CAMPUS OS — STATE, TELEMETRY, ALGORITHMS, PHYSICS & PERSISTENCE
+       ========================================================================= */
+
+    const STORAGE_KEY = 'apex_campus_os_v1';
+
+    const DEFAULT_SUBJECTS = [
+      { code: 'CS-322', name: 'Operating System', credits: 4, grade: 9, att: 86 },
+      { code: 'CS-323', name: 'Python Programming-II', credits: 4, grade: 9, att: 88 },
+      { code: 'CS-324', name: 'Java Programming-II', credits: 4, grade: 9, att: 84 },
+      { code: 'CS-325', name: 'MongoDB', credits: 4, grade: 9, att: 85 },
+      { code: 'CS-326', name: 'MongoDB & Python-II Lab', credits: 2, grade: 10, att: 92 },
+      { code: 'CS-327', name: 'Java Programming-II Lab', credits: 2, grade: 9, att: 90 },
+      { code: 'CS-328', name: 'Angular JS', credits: 3, grade: 8, att: 80 },
+      { code: 'CS-329 B', name: 'Angular JS Lab', credits: 2, grade: 9, att: 86 },
+      { code: 'CS-330', name: 'Power-BI Business Intelligence', credits: 3, grade: 9, att: 82 },
+      { code: 'CS-331', name: 'Power-BI Hands-on Training', credits: 2, grade: 9, att: 88 },
+      { code: 'CS-332', name: 'Field Project-II', credits: 4, grade: 10, att: 95 }
+    ];
+
+    const DEFAULT_TASKS = [
+      { id: 't1', title: 'Connect MongoDB Atlas schema for student records', tag: 'MongoDB', status: 'doing' },
+      { id: 't2', title: 'Prepare Angular JS component demo for viva', tag: 'Angular', status: 'todo' },
+      { id: 't3', title: 'Test live GitHub Pages URL on classmates phones', tag: 'Demo', status: 'done' },
+      { id: 't4', title: 'Review JFrame & paintComponent notes for CS-324', tag: 'Java', status: 'doing' }
+    ];
+
+    let state = {
+      lang: 'en',
+      subjects: structuredClone(DEFAULT_SUBJECTS),
+      tasks: structuredClone(DEFAULT_TASKS),
+      profile: {
+        name: 'Sarjil Beg',
+        prn: 'NMU-CS6-2026-042',
+        dept: 'B.Sc. CS — Sem-VI',
+        project: 'Apex Campus OS — Offline Smart Portal',
+        avatar: ''
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.subjects) state.subjects = parsed.subjects;
+        if (parsed.tasks) state.tasks = parsed.tasks;
+        if (parsed.profile) state.profile = { ...state.profile, ...parsed.profile };
+        if (parsed.lang) state.lang = parsed.lang;
+      } catch (err) {
+        console.warn('Storage load error:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Storage limit reached', 'warn');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'border-cyan-400/50 bg-slate-900/95 text-cyan-200',
+        success: 'border-emerald-400/50 bg-slate-900/95 text-emerald-200',
+        warn: 'border-amber-400/50 bg-slate-900/95 text-amber-200'
+      };
+      el.className = `px-4 py-2.5 rounded-xl border text-xs font-medium shadow-xl transition-all ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2600);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* --- Language Toggle --- */
+    const I18N = {
+      en: {
+        subtitle: 'Live Field Demo & Student Command Center',
+        heroBadge: 'Offline-Ready College Demo',
+        heroDesc: 'Built for live phone-to-phone demos, viva presentations, and Field Project-II (CS-332). Includes dynamic QR ID passes, Sem-VI CGPA & attendance analytics, sorting/search lab, physics canvas, and persistent Kanban boards.',
+        idSub: 'Student Pass — QR matrix updates live with name, PRN & photo',
+        acadSub: 'All courses CS-322 to CS-332 — sliders recalculate SGPA & attendance live',
+        physSub: 'Drag with touch or mouse — gravity particles & draw mode'
+      },
+      hi: {
+        subtitle: 'लाइव फ़ील्ड डेमो और स्टूडेंट कमांड सेंटर',
+        heroBadge: 'ऑफ़लाइन-रेडी कॉलेज डेमो',
+        heroDesc: 'फ़ोन-टू-फ़ोन लाइव डेमो, वाइवा और Field Project-II (CS-332) के लिए बना प्रोजेक्ट। इसमें QR ID पास, Sem-VI SGPA/अटेंडेंस, एल्गोरिदम लैब, फ़िजिक्स कैनवास और Kanban बोर्ड शामिल हैं।',
+        idSub: 'छात्र पहचान पत्र — नाम, PRN और फ़ोटो डालते ही QR मैट्रिक्स अपडेट होता है',
+        acadSub: 'CS-322 से CS-332 तक सभी विषय — स्लाइडर से SGPA और अटेंडेंस लाइव बदलता है',
+        physSub: 'उंगली या माउस से खींचें — ग्रेविटी पार्टिकल्स और ड्रॉ मोड'
+      }
+    };
+
+    function applyLanguage() {
+      const dict = I18N[state.lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'hi' : 'en';
+      applyLanguage();
+      saveState();
+      showToast(state.lang === 'hi' ? 'हिंदी लेबल चालू' : 'English labels active', 'info');
+    });
+
+    /* --- Presenter Spotlight Mode --- */
+    let spotlightIdx = 0;
+    let spotlightTimer = null;
+    document.getElementById('spotlightBtn').addEventListener('click', () => {
+      const sections = [...document.querySelectorAll('[data-spotlight]')];
+      if (!sections.length) return;
+      if (spotlightTimer) {
+        clearInterval(spotlightTimer);
+        spotlightTimer = null;
+        sections.forEach((s) => s.classList.remove('spotlight-ring'));
+        showToast('Demo Spotlight stopped', 'info');
+        return;
+      }
+      showToast('Presenter Spotlight active (tap again to stop)', 'success');
+      const highlight = () => {
+        sections.forEach((s) => s.classList.remove('spotlight-ring'));
+        const target = sections[spotlightIdx % sections.length];
+        target.classList.add('spotlight-ring');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        spotlightIdx++;
+      };
+      highlight();
+      spotlightTimer = setInterval(highlight, 4200);
+    });
+
+    /* --- Telemetry (FPS, Device, Network, Session Timer) --- */
+    let frames = 0;
+    let lastFpsTime = performance.now();
+    const startTime = Date.now();
+
+    function telemetryLoop(now) {
+      frames++;
+      if (now - lastFpsTime >= 1000) {
+        const fps = Math.round((frames * 1000) / (now - lastFpsTime));
+        document.getElementById('fpsCounter').textContent = fps;
+        document.getElementById('fpsCounterMob').textContent = fps;
+        frames = 0;
+        lastFpsTime = now;
+      }
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const ss = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('sessionTimer').textContent = `${mm}:${ss}`;
+      document.getElementById('sessionTimerMob').textContent = `${mm}:${ss}`;
+      requestAnimationFrame(telemetryLoop);
+    }
+
+    function updateNetworkAndDevice() {
+      const online = navigator.onLine;
+      const txt = online ? 'ONLINE' : 'OFFLINE';
+      document.getElementById('netStatus').textContent = txt;
+      document.getElementById('netStatusMob').textContent = txt;
+      const w = window.innerWidth;
+      const dev = w < 640 ? `MOBILE ${w}px` : w < 1024 ? `TABLET ${w}px` : `DESKTOP ${w}px`;
+      document.getElementById('deviceInfo').textContent = dev;
+      document.getElementById('deviceInfoMob').textContent = w < 640 ? 'MOB' : 'DSK';
+    }
+
+    window.addEventListener('online', updateNetworkAndDevice);
+    window.addEventListener('offline', updateNetworkAndDevice);
+    window.addEventListener('resize', updateNetworkAndDevice);
+
+    /* --- 1. Student ID & Deterministic QR Matrix --- */
+    function renderQrMatrix(seedText) {
+      const svg = document.getElementById('qrSvg');
+      const size = 21;
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const cells = [];
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            const lr = r < 7 ? r : r - (size - 7);
+            const lc = c < 7 ? c : c - (size - 7);
+            dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 13 + c * 7)) & 1;
+            dark = bit === 1;
+          }
+          if (dark) cells.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#0f172a"/>`);
+        }
+      }
+      svg.innerHTML = cells.join('');
+    }
+
+    function updateIdCard() {
+      const name = document.getElementById('stuName').value.trim() || 'Student';
+      const prn = document.getElementById('stuPrn').value.trim() || 'PRN-000';
+      const dept = document.getElementById('stuDept').value.trim() || 'Sem-VI';
+      const project = document.getElementById('stuProject').value.trim() || 'Field Project-II';
+
+      state.profile.name = name;
+      state.profile.prn = prn;
+      state.profile.dept = dept;
+      state.profile.project = project;
+
+      document.getElementById('cardName').textContent = name;
+      document.getElementById('cardPrn').textContent = prn;
+      document.getElementById('cardDept').textContent = dept;
+      document.getElementById('cardProject').textContent = project;
+
+      if (state.profile.avatar) {
+        document.getElementById('idAvatar').src = state.profile.avatar;
+      } else {
+        const initials = name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase() || 'ID';
+        document.getElementById('idAvatar').src = `https://placehold.co/120x120/0f172a/22d3ee?text=${initials}`;
+      }
+
+      renderQrMatrix(`${name}|${prn}|${dept}|${project}`);
+      saveState();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.avatar = String(reader.result || '');
+        updateIdCard();
+        showToast('Avatar updated on ID Pass', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* --- 2. Sem-VI Subjects & CGPA/Attendance --- */
+    function renderSubjects() {
+      const grid = document.getElementById('subjectsGrid');
+      grid.innerHTML = state.subjects.map((sub, idx) => {
+        const attColor = sub.att >= 75 ? 'text-emerald-300' : 'text-rose-400';
+        return `
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/25">${sub.code}</span>
+                <h3 class="text-sm font-bold text-white mt-1.5">${sub.name}</h3>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">${sub.credits} Cr</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400">Grade Point</span>
+                <span class="font-mono text-cyan-300 font-semibold">${sub.grade}/10</span>
+              </div>
+              <input type="range" min="4" max="10" step="1" value="${sub.grade}" oninput="updateSubject(${idx}, 'grade', this.value)" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400">Attendance</span>
+                <span class="font-mono font-semibold ${attColor}">${sub.att}%</span>
+              </div>
+              <input type="range" min="40" max="100" step="1" value="${sub.att}" oninput="updateSubject(${idx}, 'att', this.value)" class="w-full" />
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateAcademicKpis();
+    }
+
+    function updateSubject(idx, field, val) {
+      state.subjects[idx][field] = Number(val);
+      saveState();
+      renderSubjects();
+    }
+
+    function resetSubjects() {
+      state.subjects = structuredClone(DEFAULT_SUBJECTS);
+      saveState();
+      renderSubjects();
+      showToast('Sem-VI subjects reset', 'info');
+    }
+
+    function updateAcademicKpis() {
+      let totalCredits = 0;
+      let weightedPoints = 0;
+      let attSum = 0;
+      for (const s of state.subjects) {
+        totalCredits += s.credits;
+        weightedPoints += s.credits * s.grade;
+        attSum += s.att;
+      }
+      const sgpa = totalCredits ? (weightedPoints / totalCredits).toFixed(2) : '0.00';
+      const avgAtt = state.subjects.length ? Math.round(attSum / state.subjects.length) : 0;
+      document.getElementById('kpiSgpa').textContent = sgpa;
+      document.getElementById('kpiAtt').textContent = `${avgAtt}%`;
+    }
+
+    /* --- 3. Algorithm Visualizer --- */
+    let algoArr = [];
+    let algoRunning = false;
+    let algoOps = 0;
+
+    function generateArray() {
+      if (algoRunning) return;
+      algoArr = Array.from({ length: 28 }, () => Math.floor(Math.random() * 88) + 12);
+      algoOps = 0;
+      document.getElementById('algoOps').textContent = '0';
+      document.getElementById('algoStatus').textContent = 'Shuffled';
+      renderBars();
+    }
+
+    function renderBars(active = [], found = -1) {
+      const container = document.getElementById('barsContainer');
+      container.innerHTML = algoArr.map((val, i) => {
+        let bg = 'bg-gradient-to-t from-cyan-500 to-purple-400';
+        if (i === found) bg = 'bg-emerald-400';
+        else if (active.includes(i)) bg = 'bg-amber-400';
+        return `<div class="flex-1 rounded-t-md ${bg} transition-all duration-75" style="height:${val}%" title="${val}"></div>`;
+      }).join('');
+    }
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const getDelay = () => 200 - Number(document.getElementById('algoSpeed').value);
+
+    async function runSort(type) {
+      if (algoRunning) return;
+      algoRunning = true;
+      algoOps = 0;
+      document.getElementById('algoStatus').textContent = `${type.toUpperCase()} Running`;
+
+      if (type === 'bubble') {
+        for (let i = 0; i < algoArr.length; i++) {
+          for (let j = 0; j < algoArr.length - i - 1; j++) {
+            algoOps++;
+            if (algoArr[j] > algoArr[j + 1]) {
+              [algoArr[j], algoArr[j + 1]] = [algoArr[j + 1], algoArr[j]];
+            }
+            document.getElementById('algoOps').textContent = algoOps;
+            renderBars([j, j + 1]);
+            await sleep(getDelay());
+          }
+        }
+      } else {
+        for (let i = 1; i < algoArr.length; i++) {
+          const key = algoArr[i];
+          let j = i - 1;
+          while (j >= 0 && algoArr[j] > key) {
+            algoOps++;
+            algoArr[j + 1] = algoArr[j];
+            j--;
+            document.getElementById('algoOps').textContent = algoOps;
+            renderBars([j + 1, i]);
+            await sleep(getDelay());
+          }
+          algoArr[j + 1] = key;
+        }
+      }
+      renderBars();
+      document.getElementById('algoStatus').textContent = 'Sorted';
+      algoRunning = false;
+    }
+
+    async function runBinarySearch() {
+      if (algoRunning) return;
+      algoRunning = true;
+      algoArr.sort((a, b) => a - b);
+      const target = Number(document.getElementById('binaryTarget').value);
+      let lo = 0, hi = algoArr.length - 1, steps = 0, found = -1;
+      document.getElementById('algoStatus').textContent = `Searching ${target}`;
+
+      while (lo <= hi) {
+        steps++;
+        const mid = Math.floor((lo + hi) / 2);
+        document.getElementById('algoOps').textContent = steps;
+        renderBars([lo, mid, hi]);
+        await sleep(260);
+        if (algoArr[mid] === target) { found = mid; break; }
+        if (algoArr[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
+      }
+      renderBars([], found);
+      document.getElementById('algoStatus').textContent = found >= 0 ? `Found @ ${found}` : 'Not Found';
+      showToast(found >= 0 ? `Found ${target} at index ${found}` : `${target} not in array`, found >= 0 ? 'success' : 'warn');
+      algoRunning = false;
+    }
+
+    /* --- 4. Canvas Physics & Particle Lab --- */
+    const canvas = document.getElementById('physicsCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let drawMode = false;
+    let pointer = { x: null, y: null, down: false };
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width));
+      canvas.height = Math.max(1, Math.floor(rect.height));
+    }
+
+    function spawnBurst(x = canvas.width / 2, y = canvas.height / 2, count = 45) {
+      const palette = ['#22d3ee', '#a855f7', '#34d399', '#fbbf24'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          r: Math.random() * 3.5 + 1.8,
+          color: palette[i % palette.length],
+          life: 1
+        });
+      }
+      if (particles.length > 360) particles = particles.slice(-360);
+    }
+
+    function clearPhysics() {
+      particles = [];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function toggleDrawMode() {
+      drawMode = !drawMode;
+      document.getElementById('drawModeBtn').textContent = drawMode ? 'Mode: Draw Trail' : 'Mode: Gravity';
+    }
+
+    function setPointer(e) {
+      const r = canvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      pointer.x = pt.clientX - r.left;
+      pointer.y = pt.clientY - r.top;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => { pointer.down = true; setPointer(e); spawnBurst(pointer.x, pointer.y, 18); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!pointer.down) return;
+      const prevX = pointer.x, prevY = pointer.y;
+      setPointer(e);
+      if (drawMode && prevX !== null) {
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(prevX, prevY);
+        ctx.lineTo(pointer.x, pointer.y);
+        ctx.stroke();
+      } else {
+        spawnBurst(pointer.x, pointer.y, 4);
+      }
+    });
+    window.addEventListener('pointerup', () => { pointer.down = false; });
+
+    function stepPhysics() {
+      ctx.fillStyle = drawMode ? 'rgba(2, 6, 23, 0.04)' : 'rgba(2, 6, 23, 0.24)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vy += 0.12;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.008;
+
+        if (p.y + p.r > canvas.height) { p.y = canvas.height - p.r; p.vy *= -0.72; }
+        if (p.x < p.r || p.x > canvas.width - p.r) p.vx *= -0.8;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(stepPhysics);
+    }
+
+    /* --- 5. Kanban Board --- */
+    function addTask(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById('newTaskTitle');
+      const tagEl = document.getElementById('newTaskTag');
+      const title = titleEl.value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: 't_' + Date.now(),
+        title,
+        tag: tagEl.value,
+        status: 'todo'
+      });
+      titleEl.value = '';
+      saveState();
+      renderBoard();
+      showToast('Task added to board', 'success');
+    }
+
+    function moveTask(id, status) {
+      const t = state.tasks.find((item) => item.id === id);
+      if (!t) return;
+      t.status = status;
+      saveState();
+      renderBoard();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter((item) => item.id !== id);
+      saveState();
+      renderBoard();
+    }
+
+    function renderBoard() {
+      const q = (document.getElementById('taskSearch').value || '').toLowerCase();
+      const tag = document.getElementById('taskTagFilter').value;
+
+      const filtered = state.tasks.filter((t) => {
+        const matchQ = !q || t.title.toLowerCase().includes(q);
+        const matchTag = tag === 'ALL' || t.tag === tag;
+        return matchQ && matchTag;
+      });
+
+      const cols = { todo: [], doing: [], done: [] };
+      for (const t of filtered) cols[t.status]?.push(t);
+
+      const renderCard = (t) => `
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">${t.tag}</span>
+            <button onclick="deleteTask('${t.id}')" class="text-[11px] text-slate-500 hover:text-rose-400 cursor-pointer">✕</button>
+          </div>
+          <p class="text-xs text-slate-100 leading-snug">${t.title}</p>
+          <div class="flex gap-1.5 pt-1">
+            ${t.status !== 'todo' ? `<button onclick="moveTask('${t.id}','todo')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer">Todo</button>` : ''}
+            ${t.status !== 'doing' ? `<button onclick="moveTask('${t.id}','doing')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">Doing</button>` : ''}
+            ${t.status !== 'done' ? `<button onclick="moveTask('${t.id}','done')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 cursor-pointer">Done</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('colTodo').innerHTML = cols.todo.map(renderCard).join('') || '<p class="text-[11px] text-slate-600">No items</p>';
+      document.getElementById('colDoing').innerHTML = cols.doing.map(renderCard).join('') || '<p class="text-[11px] text-slate-600">No items</p>';
+      document.getElementById('colDone').innerHTML = cols.done.map(renderCard).join('') || '<p class="text-[11px] text-slate-600">No items</p>';
+
+      document.getElementById('countTodo').textContent = cols.todo.length;
+      document.getElementById('countDoing').textContent = cols.doing.length;
+      document.getElementById('countDone').textContent = cols.done.length;
+
+      const total = state.tasks.length;
+      const done = state.tasks.filter((x) => x.status === 'done').length;
+      document.getElementById('kpiTasks').textContent = `${done}/${total}`;
+    }
+
+    /* --- JSON Export / Import --- */
+    function exportAllData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'apex-campus-os-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup exported', 'success');
+    }
+
+    function importAllData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (Array.isArray(data.subjects)) state.subjects = data.subjects;
+          if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+          if (data.profile) state.profile = { ...state.profile, ...data.profile };
+          saveState();
+          syncInputsFromState();
+          renderSubjects();
+          renderBoard();
+          updateIdCard();
+          showToast('JSON backup restored', 'success');
+        } catch {
+          showToast('Invalid JSON file', 'warn');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('stuName').value = state.profile.name;
+      document.getElementById('stuPrn').value = state.profile.prn;
+      document.getElementById('stuDept').value = state.profile.dept;
+      document.getElementById('stuProject').value = state.profile.project;
+    }
+
+    /* --- Boot --- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncInputsFromState();
+      applyLanguage();
+      updateNetworkAndDevice();
+      updateIdCard();
+      renderSubjects();
+      renderBoard();
+      generateArray();
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      spawnBurst(canvas.width * 0.5, canvas.height * 0.45, 55);
+      requestAnimationFrame(telemetryLoop);
+      requestAnimationFrame(stepPhysics);
+    });
+  </script>
+</body>
+</html>
