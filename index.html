@@ -1,111 +1,112 @@
-```html
 <!DOCTYPE html>
 <html lang="en" data-theme="cyan">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEURAL OS // SARJIL MIRZA</title>
+  <title>SARJIL MIRZA — All-in-One Life Hub</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
     /* =====================================================================
-       NEURAL OS // SARJIL MIRZA — 5 LIVE COLOR THEMES & AUTH GATEWAY
+       SARJIL MIRZA — ALL-IN-ONE LIFE HUB | 5 LIVE COLOR THEMES
        ===================================================================== */
     :root {
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --radius-lg: 22px;
-      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 20px;
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* THEME 1: Cyber Cyan */
+    /* 1. Cyber Cyan */
     [data-theme="cyan"] {
-      --bg: #030712;
-      --surface: rgba(8, 17, 34, 0.64);
-      --surface-strong: rgba(10, 22, 46, 0.88);
-      --border: rgba(0, 240, 255, 0.26);
-      --border-hover: rgba(0, 240, 255, 0.72);
+      --bg-base: #040814;
+      --surface: rgba(11, 22, 44, 0.68);
+      --surface-strong: rgba(10, 20, 42, 0.9);
+      --border: rgba(0, 240, 255, 0.22);
+      --border-strong: rgba(0, 240, 255, 0.65);
       --accent: #00f0ff;
       --accent-2: #3b82f6;
-      --glow: rgba(0, 240, 255, 0.36);
+      --accent-glow: rgba(0, 240, 255, 0.32);
       --text: #f0f9ff;
-      --text-muted: #7dd3fc;
-      --input-bg: rgba(3, 10, 24, 0.72);
-      --p-rgb: 0, 240, 255;
-      --p2-rgb: 59, 130, 246;
+      --text-muted: #93c5fd;
+      --orb-1: rgba(0, 240, 255, 0.22);
+      --orb-2: rgba(59, 130, 246, 0.24);
+      --orb-3: rgba(14, 165, 233, 0.16);
     }
 
-    /* THEME 2: Plasma Violet */
+    /* 2. Plasma Violet */
     [data-theme="violet"] {
-      --bg: #090314;
-      --surface: rgba(21, 9, 41, 0.64);
-      --surface-strong: rgba(30, 12, 58, 0.88);
-      --border: rgba(192, 132, 252, 0.28);
-      --border-hover: rgba(217, 70, 239, 0.72);
-      --accent: #c084fc;
-      --accent-2: #f43f5e;
-      --glow: rgba(192, 132, 252, 0.38);
+      --bg-base: #0b0418;
+      --surface: rgba(24, 11, 48, 0.68);
+      --surface-strong: rgba(28, 12, 56, 0.92);
+      --border: rgba(192, 132, 252, 0.24);
+      --border-strong: rgba(232, 121, 249, 0.68);
+      --accent: #e879f9;
+      --accent-2: #8b5cf6;
+      --accent-glow: rgba(232, 121, 249, 0.34);
       --text: #faf5ff;
       --text-muted: #d8b4fe;
-      --input-bg: rgba(14, 5, 28, 0.74);
-      --p-rgb: 192, 132, 252;
-      --p2-rgb: 244, 63, 94;
+      --orb-1: rgba(232, 121, 249, 0.22);
+      --orb-2: rgba(139, 92, 246, 0.24);
+      --orb-3: rgba(236, 72, 153, 0.16);
     }
 
-    /* THEME 3: Matrix Emerald */
+    /* 3. Matrix Emerald */
     [data-theme="emerald"] {
-      --bg: #020a06;
-      --surface: rgba(6, 26, 17, 0.66);
-      --surface-strong: rgba(8, 36, 23, 0.88);
-      --border: rgba(16, 185, 129, 0.28);
-      --border-hover: rgba(52, 211, 153, 0.74);
+      --bg-base: #030a07;
+      --surface: rgba(7, 26, 18, 0.7);
+      --surface-strong: rgba(6, 30, 20, 0.92);
+      --border: rgba(16, 185, 129, 0.24);
+      --border-strong: rgba(52, 211, 153, 0.68);
       --accent: #10b981;
-      --accent-2: #22c55e;
-      --glow: rgba(16, 185, 129, 0.38);
+      --accent-2: #14b8a6;
+      --accent-glow: rgba(16, 185, 129, 0.34);
       --text: #ecfdf5;
       --text-muted: #6ee7b7;
-      --input-bg: rgba(2, 16, 10, 0.76);
-      --p-rgb: 16, 185, 129;
-      --p2-rgb: 52, 211, 153;
+      --orb-1: rgba(16, 185, 129, 0.22);
+      --orb-2: rgba(20, 184, 166, 0.2);
+      --orb-3: rgba(132, 204, 22, 0.12);
     }
 
-    /* THEME 4: Solar Flare */
+    /* 4. Solar Flare */
     [data-theme="solar"] {
-      --bg: #120503;
-      --surface: rgba(34, 12, 8, 0.66);
-      --surface-strong: rgba(46, 16, 10, 0.88);
-      --border: rgba(251, 113, 133, 0.28);
-      --border-hover: rgba(249, 115, 22, 0.74);
-      --accent: #f97316;
-      --accent-2: #f43f5e;
-      --glow: rgba(249, 115, 22, 0.38);
-      --text: #fff7ed;
-      --text-muted: #fdba74;
-      --input-bg: rgba(22, 7, 5, 0.76);
-      --p-rgb: 249, 115, 22;
-      --p2-rgb: 244, 63, 94;
+      --bg-base: #120904;
+      --surface: rgba(34, 18, 9, 0.7);
+      --surface-strong: rgba(40, 20, 10, 0.92);
+      --border: rgba(245, 158, 11, 0.26);
+      --border-strong: rgba(251, 191, 36, 0.7);
+      --accent: #f59e0b;
+      --accent-2: #f97316;
+      --accent-glow: rgba(245, 158, 11, 0.34);
+      --text: #fffbeb;
+      --text-muted: #fcd34d;
+      --orb-1: rgba(245, 158, 11, 0.22);
+      --orb-2: rgba(249, 115, 22, 0.22);
+      --orb-3: rgba(239, 68, 68, 0.14);
     }
 
-    /* THEME 5: Ice White */
-    [data-theme="ice"] {
-      --bg: #0b1120;
-      --surface: rgba(226, 232, 240, 0.14);
-      --surface-strong: rgba(15, 23, 42, 0.88);
-      --border: rgba(241, 245, 249, 0.36);
-      --border-hover: rgba(255, 255, 255, 0.82);
-      --accent: #f8fafc;
-      --accent-2: #94a3b8;
-      --glow: rgba(226, 232, 240, 0.32);
-      --text: #ffffff;
-      --text-muted: #cbd5e1;
-      --input-bg: rgba(15, 23, 42, 0.68);
-      --p-rgb: 248, 250, 252;
-      --p2-rgb: 148, 163, 184;
+    /* 5. Royal Crimson */
+    [data-theme="crimson"] {
+      --bg-base: #12050a;
+      --surface: rgba(34, 11, 20, 0.7);
+      --surface-strong: rgba(42, 12, 24, 0.92);
+      --border: rgba(244, 63, 94, 0.26);
+      --border-strong: rgba(251, 113, 133, 0.72);
+      --accent: #f43f5e;
+      --accent-2: #e11d48;
+      --accent-glow: rgba(244, 63, 94, 0.35);
+      --text: #fff1f2;
+      --text-muted: #fda4af;
+      --orb-1: rgba(244, 63, 94, 0.22);
+      --orb-2: rgba(225, 29, 72, 0.22);
+      --orb-3: rgba(236, 72, 153, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -113,434 +114,396 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: var(--bg);
+      background: var(--bg-base);
       color: var(--text);
       font-family: var(--font-sans);
       overflow-x: hidden;
-      transition: background-color 0.45s ease, color 0.35s ease;
+      transition: background-color 0.35s ease, color 0.3s ease;
     }
 
-    /* Full-Screen 3D Neural Galaxy Canvas */
-    #neuralCanvas {
+    /* Animated Ambient Orbs */
+    .ambient-bg {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       z-index: 0;
-      display: block;
-    }
-
-    .scanlines {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
+      overflow: hidden;
       pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.015) 0px,
-        rgba(255, 255, 255, 0.015) 1px,
-        transparent 1px,
-        transparent 3px
-      );
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      animation: floatOrb 16s ease-in-out infinite alternate;
+      transition: background 0.5s ease;
+    }
+    .orb-1 { width: 42vw; height: 42vw; top: -10%; left: -8%; background: var(--orb-1); }
+    .orb-2 { width: 46vw; height: 46vw; bottom: -16%; right: -10%; background: var(--orb-2); animation-delay: -5s; }
+    .orb-3 { width: 32vw; height: 32vw; top: 42%; left: 45%; background: var(--orb-3); animation-delay: -10s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -28px) scale(1.08); }
     }
 
-    /* Glassmorphic Card */
+    /* Glass Card */
     .glass-card {
       background: var(--surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.16s ease-out;
-      transform-style: preserve-3d;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+      transition: var(--transition);
     }
-
     .glass-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 26px var(--glow);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), 0 0 22px var(--accent-glow);
     }
 
-    /* Auth Overlay Transitions */
-    #authScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
+    /* Monogram Badge */
+    .sm-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030712;
+      font-weight: 800;
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .brand-glow {
+      text-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    /* Navigation Buttons */
+    .nav-item {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      overflow-y: auto;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #authScreen.unlocked {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    #osDashboard {
-      position: relative;
-      z-index: 10;
-      opacity: 0;
-      transform: translateY(16px) scale(0.985);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    #osDashboard.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    /* Inputs */
-    .cyber-input {
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
       width: 100%;
-      background: var(--input-bg);
+      text-align: left;
+      background: transparent;
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-strong);
+      color: var(--text);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .nav-item.active i { color: var(--accent); }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-weight: 600;
+      transition: var(--transition);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      flex: 1;
+    }
+    .bottom-nav-item.active {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Buttons & Inputs */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030712;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 10px 18px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px 12px 42px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.12); }
+
+    .hub-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
       color: var(--text);
       font-size: 0.9rem;
       outline: none;
       transition: var(--transition);
     }
-    .cyber-input:focus {
+    .hub-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 18px var(--glow);
-    }
-
-    /* Glowing Status Pulse */
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent);
-      animation: pulseGlow 1.8s ease-in-out infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
-    }
-
-    .brand-badge {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      box-shadow: 0 0 24px var(--glow);
-      backdrop-filter: blur(20px);
-    }
-
-    .neon-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--font-mono);
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    .neon-btn:hover {
-      border-color: var(--accent);
-      background: rgba(var(--p-rgb), 0.16);
-      box-shadow: 0 0 18px var(--glow);
-      transform: translateY(-1px);
-    }
-    .neon-btn.active {
-      background: linear-gradient(135deg, rgba(var(--p-rgb), 0.34), rgba(var(--p2-rgb), 0.25));
-      border-color: var(--accent);
-      box-shadow: 0 0 20px var(--glow);
-    }
-
-    .primary-btn {
-      background: linear-gradient(135deg, rgba(var(--p-rgb), 0.9), rgba(var(--p2-rgb), 0.9));
-      color: #030712;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 8px 26px var(--glow);
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    .primary-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.1);
-      box-shadow: 0 12px 32px var(--glow);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
     /* Theme Swatches */
-    .theme-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 0.72rem;
-      font-family: var(--font-mono);
-      font-weight: 600;
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
       cursor: pointer;
       transition: var(--transition);
-      white-space: nowrap;
     }
-    .theme-pill:hover { transform: translateY(-1px); border-color: var(--accent); }
-    .theme-pill.active {
-      border-color: var(--accent);
-      background: rgba(var(--p-rgb), 0.22);
-      box-shadow: 0 0 14px var(--glow);
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 14px var(--accent);
+      transform: scale(1.15);
     }
-    .swatch-dot { width: 10px; height: 10px; border-radius: 50%; }
 
-    /* Side Branding Rail */
-    .side-brand-rail {
-      position: fixed;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%) rotate(-90deg);
-      transform-origin: left center;
-      z-index: 45;
-      pointer-events: none;
-      letter-spacing: 0.35em;
+    /* Tab Panels */
+    .tab-panel { display: none; animation: fadeInUp 0.28s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Calculator Keys */
+    .calc-btn {
+      padding: 16px 10px;
+      border-radius: 14px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-muted);
-      opacity: 0.78;
-      text-shadow: 0 0 12px var(--glow);
-    }
-    @media (max-width: 1024px) {
-      .side-brand-rail { display: none; }
-    }
-
-    /* Terminal Output */
-    .terminal-output {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.6;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent) transparent;
-    }
-    .terminal-output::-webkit-scrollbar { width: 6px; }
-    .terminal-output::-webkit-scrollbar-thumb {
-      background: var(--accent);
-      border-radius: 99px;
-    }
-
-    /* Range Slider */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.16);
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
       cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+    .calc-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--accent); }
+    .calc-btn:active { transform: scale(0.95); }
+    .calc-op { color: var(--accent); background: rgba(255, 255, 255, 0.09); }
+    .calc-eq {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030712;
+      border: none;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* D-Pad Buttons */
+    .dpad-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+    .dpad-btn:active {
+      background: var(--accent);
+      color: #030712;
+      transform: scale(0.92);
     }
 
     /* Toast */
-    .toast-msg {
+    .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 100;
-      padding: 12px 18px;
+      top: 18px;
+      right: 18px;
+      z-index: 90;
+      padding: 11px 16px;
       border-radius: 14px;
       background: var(--surface-strong);
       border: 1px solid var(--accent);
-      box-shadow: 0 0 24px var(--glow);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text);
+      box-shadow: 0 0 22px var(--accent-glow);
+      font-size: 0.84rem;
+      font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 10px;
-      animation: slideInToast 0.25s ease-out;
+      gap: 9px;
+      animation: slideToast 0.25s ease;
     }
-    @keyframes slideInToast {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideToast {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
     }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
   </style>
 </head>
-<body>
-
-  <!-- Full-Screen Interactive 3D Particle Galaxy Canvas -->
-  <canvas id="neuralCanvas"></canvas>
-  <div class="scanlines"></div>
-
-  <!-- Persistent Side Branding Rail (Desktop) -->
-  <div class="side-brand-rail">
-    NEURAL OS v5.5 // SARJIL MIRZA // AUTH GATEWAY
+<body class="antialiased">
+  <!-- Animated Background Orbs -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
 
-  <!-- =====================================================================
-       PHASE 1: FUTURISTIC GLASSMORPHIC LOGIN / SIGN UP GATEWAY
-       ===================================================================== -->
-  <div id="authScreen">
-    <div class="w-full max-w-md flex flex-col gap-4">
+  <!-- App Container -->
+  <div class="relative z-10 min-h-screen flex flex-col lg:flex-row">
 
-      <!-- Persistent Top Branding Badge -->
-      <div class="flex justify-center">
-        <div class="brand-badge px-4 py-2 rounded-full flex items-center gap-2.5">
-          <span class="pulse-dot"></span>
-          <span class="font-mono text-xs sm:text-sm font-bold tracking-widest">SARJIL MIRZA</span>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10" style="color: var(--accent);">NEURAL OS</span>
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 shrink-0 p-5 border-r sticky top-0 h-screen"
+           style="background: var(--surface-strong); border-color: var(--border); backdrop-filter: blur(22px);">
+      <!-- Prominent SARJIL MIRZA Branding -->
+      <div class="flex items-center gap-3 pb-5 mb-5 border-b" style="border-color: var(--border);">
+        <div class="sm-badge w-12 h-12 rounded-2xl grid place-items-center text-lg tracking-tight shrink-0">
+          SM
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-wide brand-glow">SARJIL MIRZA</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest opacity-80" style="color: var(--accent);">
+            All-in-One Life Hub
+          </div>
         </div>
       </div>
 
-      <!-- Glassmorphic Auth Card -->
-      <div class="glass-card p-6 sm:p-8 flex flex-col gap-5">
-        <div class="text-center">
-          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl flex items-center justify-center border border-white/15"
-               style="background: linear-gradient(135deg, rgba(var(--p-rgb),0.35), rgba(var(--p2-rgb),0.35)); box-shadow: 0 0 24px var(--glow);">
-            <i class="fa-solid fa-shield-halved text-2xl" style="color: var(--accent);"></i>
-          </div>
-          <h1 class="text-2xl font-bold tracking-tight" style="font-family: var(--font-display);">
-            Security Gateway
-          </h1>
-          <p class="text-xs font-mono mt-1" style="color: var(--text-muted);">
-            Authenticate to unlock NEURAL OS // CORE
-          </p>
+      <!-- Navigation Links -->
+      <nav class="flex flex-col gap-2 flex-1">
+        <button class="nav-item active" data-tab="dashboard"><i class="fa-solid fa-house w-5"></i> Dashboard</button>
+        <button class="nav-item" data-tab="expenses"><i class="fa-solid fa-wallet w-5"></i> Expense Tracker</button>
+        <button class="nav-item" data-tab="notes"><i class="fa-solid fa-note-sticky w-5"></i> Notes &amp; To-Do</button>
+        <button class="nav-item" data-tab="arcade"><i class="fa-solid fa-gamepad w-5"></i> Neon Snake</button>
+        <button class="nav-item" data-tab="calculator"><i class="fa-solid fa-calculator w-5"></i> Calculator</button>
+      </nav>
+
+      <!-- 5 Live Theme Switcher -->
+      <div class="pt-4 mt-4 border-t" style="border-color: var(--border);">
+        <div class="text-[11px] font-mono uppercase tracking-widest mb-3 opacity-80 flex items-center justify-between">
+          <span><i class="fa-solid fa-palette mr-1" style="color: var(--accent);"></i> Themes</span>
+          <span id="sidebarThemeName" style="color: var(--accent);">Cyan</span>
         </div>
-
-        <!-- Toggle Tabs: Sign In / Create Account -->
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/30 border border-white/10">
-          <button id="tabLogin" type="button" class="neon-btn active py-2 rounded-lg text-xs font-bold">
-            SIGN IN
-          </button>
-          <button id="tabSignup" type="button" class="neon-btn py-2 rounded-lg text-xs font-bold">
-            CREATE ACCOUNT
-          </button>
-        </div>
-
-        <!-- Notification Banner -->
-        <div id="authBanner" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-mono border flex items-center gap-2"></div>
-
-        <!-- Auth Form -->
-        <form id="authForm" class="flex flex-col gap-3.5" novalidate>
-          <!-- Full Name (Sign Up only) -->
-          <div id="fullNameWrap" class="hidden">
-            <label class="block text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Full Name
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-70" style="color: var(--accent);"></i>
-              <input id="authFullName" type="text" placeholder="e.g. Sarjil Mirza" class="cyber-input" />
-            </div>
-          </div>
-
-          <!-- Email ID -->
-          <div>
-            <label class="block text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Email ID
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-70" style="color: var(--accent);"></i>
-              <input id="authEmail" type="email" required placeholder="you@example.com" class="cyber-input" />
-            </div>
-          </div>
-
-          <!-- Password with Eye Toggle -->
-          <div>
-            <label class="block text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Password
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-70" style="color: var(--accent);"></i>
-              <input id="authPassword" type="password" required placeholder="••••••••" class="cyber-input pr-11" />
-              <button type="button" id="togglePwdBtn" aria-label="Show or hide password"
-                      class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs opacity-75 hover:opacity-100 cursor-pointer bg-transparent border-0 text-white">
-                <i class="fa-solid fa-eye"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Remember Me & Demo Auto-Fill -->
-          <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
-            <label class="flex items-center gap-2 cursor-pointer select-none opacity-85">
-              <input id="rememberMe" type="checkbox" checked class="accent-cyan-400 w-4 h-4 rounded" />
-              <span class="font-mono text-[11px]">Remember Me</span>
-            </label>
-            <button type="button" id="fillDemoBtn" class="font-mono text-[11px] underline underline-offset-4 bg-transparent border-0 cursor-pointer hover:opacity-80" style="color: var(--accent);">
-              Use Demo Login
-            </button>
-          </div>
-
-          <!-- Submit Button -->
-          <button id="authSubmitBtn" type="submit" class="primary-btn w-full py-3 mt-1 text-xs sm:text-sm font-mono flex items-center justify-center gap-2">
-            <i class="fa-solid fa-right-to-bracket"></i>
-            <span>UNLOCK NEURAL OS</span>
-          </button>
-        </form>
-
-        <!-- Subtle Demo Credentials Hint -->
-        <div class="text-center text-[11px] font-mono opacity-75 border-t border-white/10 pt-3.5">
-          Demo: <span style="color: var(--accent);">sarjil@neuralos.com</span> / <span style="color: var(--accent);">sarjil123</span>
+        <div class="flex items-center justify-between gap-2">
+          <button class="swatch active" data-theme-pick="cyan" title="Cyber Cyan" style="background: linear-gradient(135deg,#00f0ff,#3b82f6);"></button>
+          <button class="swatch" data-theme-pick="violet" title="Plasma Violet" style="background: linear-gradient(135deg,#e879f9,#8b5cf6);"></button>
+          <button class="swatch" data-theme-pick="emerald" title="Matrix Emerald" style="background: linear-gradient(135deg,#10b981,#14b8a6);"></button>
+          <button class="swatch" data-theme-pick="solar" title="Solar Flare" style="background: linear-gradient(135deg,#f59e0b,#f97316);"></button>
+          <button class="swatch" data-theme-pick="crimson" title="Royal Crimson" style="background: linear-gradient(135deg,#f43f5e,#e11d48);"></button>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- =====================================================================
-       PHASE 2: MAIN NEURAL OS INTERFACE (UNLOCKED AFTER LOGIN)
-       ===================================================================== -->
-  <div id="osDashboard" class="min-h-screen w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-5">
+      <div class="mt-4 text-center text-[11px] opacity-65 font-mono">
+        No Login • 100% Private Local Data
+      </div>
+    </aside>
 
-    <!-- Top Header Bar -->
-    <header class="glass-card px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div class="flex items-center justify-between gap-3 flex-wrap">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl flex items-center justify-center border border-white/15"
-               style="background: linear-gradient(135deg, rgba(var(--p-rgb),0.35), rgba(var(--p2-rgb),0.35)); box-shadow: 0 0 20px var(--glow);">
-            <i class="fa-solid fa-brain text-lg" style="color: var(--accent);"></i>
-          </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight" style="font-family: var(--font-display);">
-              NEURAL OS <span style="color: var(--accent);">//</span> CORE
-            </h1>
-            <p id="activeUserLabel" class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">
-              User: Guest
-            </p>
-          </div>
-        </div>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-24 lg:py-7">
 
+      <!-- Mobile Header with Branding & Theme Picker -->
+      <header class="lg:hidden glass-card px-4 py-3 mb-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <!-- Persistent SARJIL MIRZA Badge -->
-          <div class="brand-badge px-3.5 py-2 rounded-full flex items-center gap-2">
-            <span class="pulse-dot"></span>
-            <span class="font-mono text-xs font-bold tracking-wider">SARJIL MIRZA</span>
+          <div class="sm-badge w-10 h-10 rounded-xl grid place-items-center text-sm shrink-0">SM</div>
+          <div>
+            <div class="font-extrabold text-sm leading-tight brand-glow">SARJIL MIRZA</div>
+            <div class="text-[10px] font-mono uppercase tracking-wider" style="color: var(--accent);">Life Hub</div>
           </div>
-          <!-- Logout Button -->
-          <button id="logoutBtn" type="button" class="neon-btn px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5" style="border-color: rgba(244,63,94,0.5); color: #fda4af;">
-            <i class="fa-solid fa-power-off"></i>
-            <span class="hidden sm:inline">LOGOUT</span>
-          </button>
         </div>
-      </div>
+        <div class="flex items-center gap-1.5">
+          <button class="swatch !w-6 !h-6 active" data-theme-pick="cyan" style="background: linear-gradient(135deg,#00f0ff,#3b82f6);"></button>
+          <button class="swatch !w-6 !h-6" data-theme-pick="violet" style="background: linear-gradient(135deg,#e879f9,#8b5cf6);"></button>
+          <button class="swatch !w-6 !h-6" data-theme-pick="emerald" style="background: linear-gradient(135deg,#10b981,#14b8a6);"></button>
+          <button class="swatch !w-6 !h-6" data-theme-pick="solar" style="background: linear-gradient(135deg,#f59e0b,#f97316);"></button>
+          <button class="swatch !w-6 !h-6" data-theme-pick="crimson" style="background: linear-gradient(135deg,#f43f5e,#e11d48);"></button>
+        </div>
+      </header>
 
-      <!-- 5 Live Switchable Color Themes -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
-        <button class="theme-pill active" data-theme-btn="cyan">
-          <span class="swatch-dot" style="background:#00f0ff;box-shadow:0 0 8px #00f0ff;"></span> Cyber Cyan
-        </button>
-        <button class="theme-pill" data-theme-btn="violet">
-          <span class="swatch-dot" style="background:#c084fc;box-shadow:0 0 8px #c084fc;"></span> Plasma Violet
-        </button>
-        <button class="theme-pill" data-theme-btn="emerald">
-          <span class="swatch-dot" style="background:#10b981;box-shadow:0 0 8px #10b981;"></span> Matrix Emerald
-        </button>
-        <button class="theme-pill" data-theme-btn="solar">
-          <span class="swatch-dot" style="background:#f97316;box-shadow:0 0 8px #f97316;"></span> Solar Flare
-        </button>
-        <button class="theme-pill" data-theme-btn="ice">
-          <span class="swatch-dot" style="background:#f8fafc;box-shadow:0 0 8px
+      <!-- ========== TAB 1: DASHBOARD ========== -->
+      <section id="tab-dashboard" class="tab-panel active space-y-5">
+        <div class="glass-card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-full border mb-3"
+                  style="border-color: var(--border-strong); color: var(--accent); background: rgba(255,255,255,0.05);">
+              <i class="fa-solid fa-bolt"></i> INSTANT ACCESS • NO LOGIN
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="greetingText">Welcome, SARJIL MIRZA</h1>
+            <p class="text-sm opacity-80 mt-1" id="currentDateText">Loading date...</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <div class="font-mono text-2xl sm:text-3xl font-bold brand-glow" id="liveClock" style="color: var(--accent);">00:00:00</div>
+            <div class="text-xs font-mono opacity-70 mt-1">IST • Local Live Clock</div>
+          </div>
+        </div>
+
+        <!-- Summary Stats Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card p-5 cursor-pointer" onclick="switchTab('expenses')">
+            <div class="flex items-center justify-between text-xs uppercase font-mono opacity-75">
+              <span>Balance</span>
+              <i class="fa-solid fa-indian-rupee-sign" style="color: var(--accent);"></i>
+            </div>
+            <div class="text-2xl font-extrabold font-mono mt-2" id="statBalance">₹0</div>
+            <div class="text-[11px] opacity-70 mt-1">Expense Tracker</div>
+          </div>
+          <div class="glass-card p-5 cursor-pointer" onclick="switchTab('notes')">
+            <div class="flex items-center justify-between text-xs uppercase font-mono opacity-75">
+              <span>Pending</span>
+              <i class="fa-solid fa-list-check" style="color: var(--accent);"></i>
+            </div>
+            <div class="text-2xl font-extrabold font-mono mt-2" id="statTasks">0</div>
+            <div class="text-[11px] opacity-70 mt-1">Active To-Do Tasks</div>
+          </div>
+          <div class="glass-card p-5 cursor-pointer" onclick="switchTab('notes')">
+            <div class="flex items-center justify-between text-xs uppercase font-mono opacity-75">
+              <span>Notes</span>
+              <i class="fa-solid fa-note-sticky" style="color: var(--accent);"></i>
+            </div>
+            <div class="text-2xl font-extrabold font-mono mt-2" id="statNotes">0</div>
+            <div class="text-[11px] opacity-70 mt-1">Saved Quick Notes</div>
+          </div>
+          <div class="glass-card p-5 cursor-pointer" onclick="switchTab('arcade')">
+            <div class="flex items-center justify-between text-xs uppercase font-mono opacity-75">
+              <span>High Score</span>
+              <i class="fa-solid fa-trophy" style="color: var(--accent);"></i>
+            </div>
+            <div class="text-2xl font-extrabold font-mono mt-2" id="statHighScore">0</div>
+            <div class="text-[11px] opacity-70 mt-1">Neon Snake Arcade</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="glass-card p-5">
+          <h2 class="text-sm font-mono uppercase tracking-wider font-bold mb-4 opacity-85">
+            <i class="fa-solid fa-rocket mr-2" style="color: var(--accent);"></i> Quick Jump Tools
+          </h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button class="btn-ghost flex flex-col items-center gap-2 py-4" onclick="switchTab('expenses')">
+              <i class="fa-solid fa-wallet text-xl" style="color: var(--accent);"></i>
+              <span class="text-xs font-bold">हिसाब-किताब</span>
+            </button>
+            <button class="btn-ghost flex flex-col items-center gap-2 py-4" onclick="switchTab('notes')">
+              <i class="fa-solid fa-pen-to-square text-xl" style="color: var(--accent);"></i>
+              <span class="text-xs font-bold">Notes &amp; To-Do</span>
+            </button>
+  
