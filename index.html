@@ -1,1 +1,546 @@
-sarjil
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEURAL OS // SARJIL MIRZA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* =====================================================================
+       NEURAL OS // SARJIL MIRZA — 5 LIVE COLOR THEMES & AUTH GATEWAY
+       ===================================================================== */
+    :root {
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 22px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* THEME 1: Cyber Cyan */
+    [data-theme="cyan"] {
+      --bg: #030712;
+      --surface: rgba(8, 17, 34, 0.64);
+      --surface-strong: rgba(10, 22, 46, 0.88);
+      --border: rgba(0, 240, 255, 0.26);
+      --border-hover: rgba(0, 240, 255, 0.72);
+      --accent: #00f0ff;
+      --accent-2: #3b82f6;
+      --glow: rgba(0, 240, 255, 0.36);
+      --text: #f0f9ff;
+      --text-muted: #7dd3fc;
+      --input-bg: rgba(3, 10, 24, 0.72);
+      --p-rgb: 0, 240, 255;
+      --p2-rgb: 59, 130, 246;
+    }
+
+    /* THEME 2: Plasma Violet */
+    [data-theme="violet"] {
+      --bg: #090314;
+      --surface: rgba(21, 9, 41, 0.64);
+      --surface-strong: rgba(30, 12, 58, 0.88);
+      --border: rgba(192, 132, 252, 0.28);
+      --border-hover: rgba(217, 70, 239, 0.72);
+      --accent: #c084fc;
+      --accent-2: #f43f5e;
+      --glow: rgba(192, 132, 252, 0.38);
+      --text: #faf5ff;
+      --text-muted: #d8b4fe;
+      --input-bg: rgba(14, 5, 28, 0.74);
+      --p-rgb: 192, 132, 252;
+      --p2-rgb: 244, 63, 94;
+    }
+
+    /* THEME 3: Matrix Emerald */
+    [data-theme="emerald"] {
+      --bg: #020a06;
+      --surface: rgba(6, 26, 17, 0.66);
+      --surface-strong: rgba(8, 36, 23, 0.88);
+      --border: rgba(16, 185, 129, 0.28);
+      --border-hover: rgba(52, 211, 153, 0.74);
+      --accent: #10b981;
+      --accent-2: #22c55e;
+      --glow: rgba(16, 185, 129, 0.38);
+      --text: #ecfdf5;
+      --text-muted: #6ee7b7;
+      --input-bg: rgba(2, 16, 10, 0.76);
+      --p-rgb: 16, 185, 129;
+      --p2-rgb: 52, 211, 153;
+    }
+
+    /* THEME 4: Solar Flare */
+    [data-theme="solar"] {
+      --bg: #120503;
+      --surface: rgba(34, 12, 8, 0.66);
+      --surface-strong: rgba(46, 16, 10, 0.88);
+      --border: rgba(251, 113, 133, 0.28);
+      --border-hover: rgba(249, 115, 22, 0.74);
+      --accent: #f97316;
+      --accent-2: #f43f5e;
+      --glow: rgba(249, 115, 22, 0.38);
+      --text: #fff7ed;
+      --text-muted: #fdba74;
+      --input-bg: rgba(22, 7, 5, 0.76);
+      --p-rgb: 249, 115, 22;
+      --p2-rgb: 244, 63, 94;
+    }
+
+    /* THEME 5: Ice White */
+    [data-theme="ice"] {
+      --bg: #0b1120;
+      --surface: rgba(226, 232, 240, 0.14);
+      --surface-strong: rgba(15, 23, 42, 0.88);
+      --border: rgba(241, 245, 249, 0.36);
+      --border-hover: rgba(255, 255, 255, 0.82);
+      --accent: #f8fafc;
+      --accent-2: #94a3b8;
+      --glow: rgba(226, 232, 240, 0.32);
+      --text: #ffffff;
+      --text-muted: #cbd5e1;
+      --input-bg: rgba(15, 23, 42, 0.68);
+      --p-rgb: 248, 250, 252;
+      --p2-rgb: 148, 163, 184;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* Full-Screen 3D Neural Galaxy Canvas */
+    #neuralCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Glassmorphic Card */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.16s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 26px var(--glow);
+    }
+
+    /* Auth Overlay Transitions */
+    #authScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #authScreen.unlocked {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    #osDashboard {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    #osDashboard.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Inputs */
+    .cyber-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px 12px 42px;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .cyber-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    /* Glowing Status Pulse */
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent);
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .brand-badge {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      box-shadow: 0 0 24px var(--glow);
+      backdrop-filter: blur(20px);
+    }
+
+    .neon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .neon-btn:hover {
+      border-color: var(--accent);
+      background: rgba(var(--p-rgb), 0.16);
+      box-shadow: 0 0 18px var(--glow);
+      transform: translateY(-1px);
+    }
+    .neon-btn.active {
+      background: linear-gradient(135deg, rgba(var(--p-rgb), 0.34), rgba(var(--p2-rgb), 0.25));
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--glow);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, rgba(var(--p-rgb), 0.9), rgba(var(--p2-rgb), 0.9));
+      color: #030712;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 26px var(--glow);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 12px 32px var(--glow);
+    }
+
+    /* Theme Swatches */
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .theme-pill:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .theme-pill.active {
+      border-color: var(--accent);
+      background: rgba(var(--p-rgb), 0.22);
+      box-shadow: 0 0 14px var(--glow);
+    }
+    .swatch-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* Side Branding Rail */
+    .side-brand-rail {
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+      z-index: 45;
+      pointer-events: none;
+      letter-spacing: 0.35em;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      opacity: 0.78;
+      text-shadow: 0 0 12px var(--glow);
+    }
+    @media (max-width: 1024px) {
+      .side-brand-rail { display: none; }
+    }
+
+    /* Terminal Output */
+    .terminal-output {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+    .terminal-output::-webkit-scrollbar { width: 6px; }
+    .terminal-output::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--surface-strong);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 24px var(--glow);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideInToast 0.25s ease-out;
+    }
+    @keyframes slideInToast {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Interactive 3D Particle Galaxy Canvas -->
+  <canvas id="neuralCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <!-- Persistent Side Branding Rail (Desktop) -->
+  <div class="side-brand-rail">
+    NEURAL OS v5.5 // SARJIL MIRZA // AUTH GATEWAY
+  </div>
+
+  <!-- =====================================================================
+       PHASE 1: FUTURISTIC GLASSMORPHIC LOGIN / SIGN UP GATEWAY
+       ===================================================================== -->
+  <div id="authScreen">
+    <div class="w-full max-w-md flex flex-col gap-4">
+
+      <!-- Persistent Top Branding Badge -->
+      <div class="flex justify-center">
+        <div class="brand-badge px-4 py-2 rounded-full flex items-center gap-2.5">
+          <span class="pulse-dot"></span>
+          <span class="font-mono text-xs sm:text-sm font-bold tracking-widest">SARJIL MIRZA</span>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10" style="color: var(--accent);">NEURAL OS</span>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Auth Card -->
+      <div class="glass-card p-6 sm:p-8 flex flex-col gap-5">
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl flex items-center justify-center border border-white/15"
+               style="background: linear-gradient(135deg, rgba(var(--p-rgb),0.35), rgba(var(--p2-rgb),0.35)); box-shadow: 0 0 24px var(--glow);">
+            <i class="fa-solid fa-shield-halved text-2xl" style="color: var(--accent);"></i>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight" style="font-family: var(--font-display);">
+            Security Gateway
+          </h1>
+          <p class="text-xs font-mono mt-1" style="color: var(--text-muted);">
+            Authenticate to unlock NEURAL OS // CORE
+          </p>
+        </div>
+
+        <!-- Toggle Tabs: Sign In / Create Account -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/30 border border-white/10">
+          <button id="tabLogin" type="button" class="neon-btn active py-2 rounded-lg text-xs font-bold">
+            SIGN IN
+          </button>
+          <button id="tabSignup" type="button" class="neon-btn py-2 rounded-lg text-xs font-bold">
+            CREATE ACCOUNT
+          </button>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="authBanner" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-mono border flex items-center gap-2"></div>
+
+        <!-- Auth Form -->
+        <form id="authForm" class="flex flex-col gap-3.5" novalidate>
+          <!-- Full Name (Sign Up only) -->
+          <div id="fullNameWrap" class="hidden">
+            <label class="block text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
+              Full Name
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-70" style="color: var(--accent);"></i>
+              <input id="authFullName" type="text" placeholder="e.g. Sarjil Mirza" class="cyber-input" />
+            </div>
+          </div>
+
+          <!-- Email ID -->
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
+              Email ID
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-70" style="color: var(--accent);"></i>
+              <input id="authEmail" type="email" required placeholder="you@example.com" class="cyber-input" />
+            </div>
+          </div>
+
+          <!-- Password with Eye Toggle -->
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
+              Password
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-70" style="color: var(--accent);"></i>
+              <input id="authPassword" type="password" required placeholder="••••••••" class="cyber-input pr-11" />
+              <button type="button" id="togglePwdBtn" aria-label="Show or hide password"
+                      class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs opacity-75 hover:opacity-100 cursor-pointer bg-transparent border-0 text-white">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me & Demo Auto-Fill -->
+          <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
+            <label class="flex items-center gap-2 cursor-pointer select-none opacity-85">
+              <input id="rememberMe" type="checkbox" checked class="accent-cyan-400 w-4 h-4 rounded" />
+              <span class="font-mono text-[11px]">Remember Me</span>
+            </label>
+            <button type="button" id="fillDemoBtn" class="font-mono text-[11px] underline underline-offset-4 bg-transparent border-0 cursor-pointer hover:opacity-80" style="color: var(--accent);">
+              Use Demo Login
+            </button>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="authSubmitBtn" type="submit" class="primary-btn w-full py-3 mt-1 text-xs sm:text-sm font-mono flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>UNLOCK NEURAL OS</span>
+          </button>
+        </form>
+
+        <!-- Subtle Demo Credentials Hint -->
+        <div class="text-center text-[11px] font-mono opacity-75 border-t border-white/10 pt-3.5">
+          Demo: <span style="color: var(--accent);">sarjil@neuralos.com</span> / <span style="color: var(--accent);">sarjil123</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PHASE 2: MAIN NEURAL OS INTERFACE (UNLOCKED AFTER LOGIN)
+       ===================================================================== -->
+  <div id="osDashboard" class="min-h-screen w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-5">
+
+    <!-- Top Header Bar -->
+    <header class="glass-card px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center border border-white/15"
+               style="background: linear-gradient(135deg, rgba(var(--p-rgb),0.35), rgba(var(--p2-rgb),0.35)); box-shadow: 0 0 20px var(--glow);">
+            <i class="fa-solid fa-brain text-lg" style="color: var(--accent);"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight" style="font-family: var(--font-display);">
+              NEURAL OS <span style="color: var(--accent);">//</span> CORE
+            </h1>
+            <p id="activeUserLabel" class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">
+              User: Guest
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Persistent SARJIL MIRZA Badge -->
+          <div class="brand-badge px-3.5 py-2 rounded-full flex items-center gap-2">
+            <span class="pulse-dot"></span>
+            <span class="font-mono text-xs font-bold tracking-wider">SARJIL MIRZA</span>
+          </div>
+          <!-- Logout Button -->
+          <button id="logoutBtn" type="button" class="neon-btn px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5" style="border-color: rgba(244,63,94,0.5); color: #fda4af;">
+            <i class="fa-solid fa-power-off"></i>
+            <span class="hidden sm:inline">LOGOUT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Live Switchable Color Themes -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+        <button class="theme-pill active" data-theme-btn="cyan">
+          <span class="swatch-dot" style="background:#00f0ff;box-shadow:0 0 8px #00f0ff;"></span> Cyber Cyan
+        </button>
+        <button class="theme-pill" data-theme-btn="violet">
+          <span class="swatch-dot" style="background:#c084fc;box-shadow:0 0 8px #c084fc;"></span> Plasma Violet
+        </button>
+        <button class="theme-pill" data-theme-btn="emerald">
+          <span class="swatch-dot" style="background:#10b981;box-shadow:0 0 8px #10b981;"></span> Matrix Emerald
+        </button>
+        <button class="theme-pill" data-theme-btn="solar">
+          <span class="swatch-dot" style="background:#f97316;box-shadow:0 0 8px #f97316;"></span> Solar Flare
+        </button>
+        <button class="theme-pill" data-theme-btn="ice">
+          <span class="swatch-dot" style="background:#f8fafc;box-shadow:0 0 8px
