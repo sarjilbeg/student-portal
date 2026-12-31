@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en" data-weather="clear"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>MausamPulse — 7-Day Forecast</title><style>    :root {
+      --bg-1: #061326; --bg-2: #0f2c59; --bg-3: #134e6f;
+      --accent: #38bdf8; --accent-2: #22d3ee; --accent-3: #fbbf24;
+      --card: rgba(11, 24, 48, 0.72); --card-hover: rgba(18, 38, 72, 0.82);
+      --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc; --muted: #cbd5e1; --rain: #60a5fa;
+      --radius: 22px;
+    }
+    [data-weather="clear"] { --bg-1: #07192f; --bg-2: #0f4c75; --bg-3: #1b6ca8; --accent: #38bdf8; --accent-2: #22d3ee; --accent-3: #fde047; }
+    [data-weather="rain"] { --bg-1: #091322; --bg-2: #172554; --bg-3: #1e3a8a; --accent: #60a5fa; --accent-2: #818cf8; --accent-3: #38bdf8; }
+    [data-weather="storm"] { --bg-1: #0c0618; --bg-2: #2e1065; --bg-3: #4c1d95; --accent: #c084fc; --accent-2: #38bdf8; --accent-3: #f472b6; }
+    [data-weather="clouds"] { --bg-1: #0f172a; --bg-2: #1e293b; --bg-3: #334155; --accent: #94a3b8; --accent-2: #38bdf8; --accent-3: #e2e8f0; }
+    [data-weather="hot"] { --bg-1: #2b0f05; --bg-2: #7c2d12; --bg-3: #b45309; --accent: #fb923c; --accent-2: #facc15; --accent-3: #fde68a; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, var(--bg-3), transparent 48%),
+        radial-gradient(circle at 88% 82%, var(--bg-2), transparent 52%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      background-attachment: fixed;
+      transition: background 0.6s ease;
+      padding: 18px 14px 72px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    /* Top Sticky Glass Nav */
+    .topnav {
+      position: sticky; top: 12px; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 16px; border-radius: var(--radius);
+      background: rgba(7, 18, 36, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      margin-bottom: 18px;
+    }
+    .brand-link {
+      font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 700;
+      padding: 8px 13px; border-radius: 12px; border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #04101c; border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Header & Search */
+    .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .brand h1 { margin: 0; font-size: 28px; letter-spacing: -0.3px; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .search-box { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; max-width: 520px; }
+    input, button, select, textarea { border-radius: 14px; border: 1px solid var(--border); font-size: 14px; outline: none; font-family: inherit; transition: all 0.2s ease; }
+    input, textarea, select { background: rgba(2, 6, 23, 0.62); color: var(--text); padding: 11px 14px; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.18); }
+    input { flex: 1; min-width: 170px; }
+    button { padding: 11px 16px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, 0.08); color: var(--text); }
+    button:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04101c; border: none; box-shadow: 0 6px 18px rgba(34,211,238,0.28); }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    /* Chips & Status */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip { padding: 6px 13px; font-size: 12px; border-radius: 999px; background: rgba(255,255,255,0.07); }
+    .status { font-size: 12px; color: var(--accent-2); margin-bottom: 14px; font-weight: 600; }
+
+    /* Cards & Grids */
+    .grid-main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.32);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.45); background: var(--card-hover); }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .temp-big {
+      font-size: 62px; font-weight: 800; line-height: 1;
+      background: linear-gradient(135deg, #ffffff, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .condition { font-size: 19px; font-weight: 700; margin-top: 8px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    /* Colored Module Cards */
+    .mod-card {
+      display: block; text-decoration: none; color: var(--text);
+      padding: 15px 16px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: all 0.25s ease;
+    }
+    .mod-card:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .mod-blue { background: linear-gradient(135deg, rgba(14,116,144,0.45), rgba(37,99,235,0.35)); }
+    .mod-purple { background: linear-gradient(135deg, rgba(109,40,217,0.45), rgba(219,39,119,0.28)); }
+    .mod-amber { background: linear-gradient(135deg, rgba(180,83,9,0.45), rgba(202,138,4,0.32)); }
+    .mod-green { background: linear-gradient(135deg, rgba(4,120,87,0.45), rgba(13,148,136,0.32)); }
+
+    .intel-box { background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 16px; padding: 14px; }
+    .intel-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    .intel-val { font-size: 20px; font-weight: 800; margin-top: 6px; color: var(--accent); }
+    .intel-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .metric-val { font-size: 24px; font-weight: 800; margin-top: 6px; color: var(--text); }
+
+    /* Hourly & Daily */
+    .hourly-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+    .hour-card { min-width: 116px; background: rgba(2, 6, 23, 0.48); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 16px; padding: 12px; text-align: center; flex-shrink: 0; }
+    .bar-wrap { height: 7px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+    .bar { height: 100%; background: linear-gradient(90deg, var(--rain), var(--accent-2)); }
+    .daily-list { display: grid; gap: 10px; }
+    .day-row { display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 0.9fr; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 14px; background: rgba(2, 6, 23, 0.4); border: 1px solid rgba(148, 163, 184, 0.16); font-size: 14px; }
+
+    /* Bottom Next/Prev Navigation Bar */
+    .pager {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 22px; flex-wrap: wrap;
+    }
+    .pager a {
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      padding: 12px 18px; border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 30, 58, 0.72); color: var(--text);
+      transition: all 0.25s ease;
+    }
+    .pager a.next {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101c; border: none;
+    }
+    .pager a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+
+    @media (max-width: 860px) {
+      .grid-main, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .day-row { grid-template-columns: 1fr 1fr; }
+      .temp-big { font-size: 50px; }
+    }</style></head><body><div class="container"><nav class="topnav"><a class="brand-link" href="index.html">🌦️ MausamPulse</a><div class="nav-links"><a href="index.html" class="">🏠 Home</a><a href="rain.html" class="">🌧️ Rain Radar</a><a href="forecast.html" class="active">📅 7-Day</a><a href="alerts.html" class="">⚡ Alerts & Tips</a><a href="feedback.html" class="">💬 Feedback</a></div></nav>    <div class="header">
+      <div class="brand">
+        <h1 id="pageHeading">MausamPulse</h1>
+        <p id="pageSub">Live Weather &amp; Rain Intelligence</p>
+      </div>
+      <div class="search-box">
+        <input id="cityInput" type="text" placeholder="Shahar ya gaon search karein (e.g. Bhadgaon, Jalgaon)" />
+        <button class="btn-primary" onclick="searchCity()">Search</button>
+        <button onclick="useMyLocation()">📍 Meri Location</button>
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip" onclick="quickCity('Bhadgaon', 20.66, 75.23)">Bhadgaon</button>
+      <button class="chip" onclick="quickCity('Jalgaon', 21.0077, 75.5626)">Jalgaon</button>
+      <button class="chip" onclick="quickCity('Nashik', 19.9975, 73.7898)">Nashik</button>
+      <button class="chip" onclick="quickCity('Mumbai', 19.076, 72.8777)">Mumbai</button>
+      <button class="chip" onclick="quickCity('Pune', 18.5204, 73.8567)">Pune</button>
+      <button class="chip" onclick="quickCity('Delhi', 28.6139, 77.209)">Delhi</button>
+    </div>
+    <div class="status" id="statusText">Data load ho raha hai...</div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;">📅 7-Din ka poora Forecast — <span id="placeName">--</span></h3>
+      <div class="daily-list" id="dailyList"></div>
+    </div>
+    <div class="pager">
+      <a href="rain.html">← Peeche: Rain Radar</a>
+      <span class="meta">Page 3 of 5</span>
+      <a class="next" href="alerts.html">Aage jao: Alerts &amp; Tips →</a>
+    </div><div class="footer-note">MausamPulse Multi-Page Pro • Powered by Open-Meteo</div></div><script>    const WEATHER_MAP = {
+      0: ["Saaf Aasmaan", "☀️", "clear"], 1: ["Halke Baadal", "🌤️", "clear"],
+      2: ["Aanshik Baadal", "⛅", "clouds"], 3: ["Ghane Baadal", "☁️", "clouds"],
+      45: ["Kohra", "🌫️", "clouds"], 48: ["Ghana Kohra", "🌫️", "clouds"],
+      51: ["Halki Boondabandi", "🌦️", "rain"], 53: ["Boondabandi", "🌦️", "rain"],
+      55: ["Tez Boondabandi", "🌧️", "rain"], 61: ["Halki Baarish", "🌧️", "rain"],
+      63: ["Madhyam Baarish", "🌧️", "rain"], 65: ["Bhaari Baarish", "⛈️", "rain"],
+      80: ["Halki Bauchhaarein", "🌦️", "rain"], 81: ["Tez Bauchhaarein", "🌧️", "rain"],
+      82: ["Moosladhaar Bauchhaarein", "⛈️", "storm"], 95: ["Garaj-Chamak & Baarish", "⛈️", "storm"],
+      96: ["Olavrishti / Toofan", "⛈️", "storm"], 99: ["Tevra Toofan", "⛈️", "storm"]
+    };
+    const PLACE_KEY = "mausampulse_place_v2";
+    function getSavedPlace() {
+      try { return JSON.parse(localStorage.getItem(PLACE_KEY)) || { name: "Bhadgaon", label: "Bhadgaon, Maharashtra, India", lat: 20.66, lon: 75.23 }; }
+      catch { return { name: "Bhadgaon", label: "Bhadgaon, Maharashtra, India", lat: 20.66, lon: 75.23 }; }
+    }
+    function savePlace(p) { try { localStorage.setItem(PLACE_KEY, JSON.stringify(p)); } catch {} }
+    function setStatus(m) { const el = document.getElementById("statusText"); if (el) el.textContent = m; }
+    function windDirLabel(deg) {
+      return ["North (Uttar)","North-East","East (Poorv)","South-East","South (Dakshin)","South-West","West (Pashchim)","North-West"][Math.round((deg || 0) / 45) % 8];
+    }
+    function rainStyleFromMm(mm, code) {
+      if (code >= 95) return "Garaj-Chamak & Bijli";
+      if (mm >= 30) return "Moosladhaar (Heavy)";
+      if (mm >= 8) return "Madhyam Baarish";
+      if (mm > 0.2) return "Halki Fuhaar";
+      return "Shushk (Dry)";
+    }
+    async function fetchWeather(lat, lon) {
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=7";
+      const res = await fetch(url);
+      return await res.json();
+    }
+    function applyWeatherTheme(temp, code) {
+      const [, , theme] = WEATHER_MAP[code] || ["Badalta Mausam", "⛅", "clouds"];
+      document.documentElement.setAttribute("data-weather", temp >= 38 && theme === "clear" ? "hot" : theme);
+    }
+    async function quickCity(name, lat, lon) {
+      const p = { name, label: name, lat, lon };
+      savePlace(p);
+      const inp = document.getElementById("cityInput");
+      if (inp) inp.value = name;
+      await bootPage(p);
+    }
+    async function searchCity() {
+      const inp = document.getElementById("cityInput");
+      const q = inp ? inp.value.trim() : "";
+      if (!q) return;
+      setStatus('"' + q + '" search ho raha hai...');
+      try {
+        const res = await fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=en&format=json");
+        const data = await res.json();
+        if (!data.results || !data.results.length) return setStatus("Shahar/Gaon nahi mila.");
+        const r = data.results[0];
+        const p = { name: r.name, label: [r.name, r.admin1, r.country].filter(Boolean).join(", "), lat: r.latitude, lon: r.longitude };
+        savePlace(p);
+        await bootPage(p);
+      } catch { setStatus("Location khojne me problem aayi."); }
+    }
+    function useMyLocation() {
+      if (!navigator.geolocation) return setStatus("GPS available nahi hai.");
+      setStatus("GPS location li ja rahi hai...");
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const p = { name: "My Location", label: "Aapki Current Location", lat: pos.coords.latitude, lon: pos.coords.longitude };
+          savePlace(p);
+          await bootPage(p);
+        },
+        () => setStatus("Location permission nahi mili.")
+      );
+    }
+    async function bootPage(p) {
+      document.getElementById("pageHeading").textContent = "7-Day Forecast";
+      document.getElementById("pageSub").textContent = "Poore hafte ka max/min temperature aur rainfall";
+      document.getElementById("cityInput").value = p.name;
+      setStatus(p.label + " ka 7-day forecast load ho raha hai...");
+      try {
+        const data = await fetchWeather(p.lat, p.lon);
+        applyWeatherTheme(Math.round(data.current.temperature_2m), data.current.weather_code);
+        document.getElementById("placeName").textContent = p.label;
+        const d = data.daily;
+        document.getElementById("dailyList").innerHTML = d.time.map((ds, i) => {
+          const dt = new Date(ds + "T00:00:00");
+          const day = i === 0 ? "Aaj" : dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+          const [dd, di] = WEATHER_MAP[d.weather_code[i]] || ["Badalta", "⛅"];
+          return '<div class="day-row"><div><b>' + day + '</b></div><div>' + di + ' ' + dd + '</div><div style="color:var(--rain);">💧 ' + d.precipitation_sum[i].toFixed(1) + ' mm (' + d.precipitation_probability_max[i] + '%)</div><div style="text-align:right;"><b>' + Math.round(d.temperature_2m_max[i]) + '°</b> / ' + Math.round(d.temperature_2m_min[i]) + '°</div></div>';
+        }).join("");
+        setStatus("Live update • " + p.label);
+      } catch { setStatus("Data load nahi ho saka."); }
+    }
+    bootPage(getSavedPlace());</script></body></html>
